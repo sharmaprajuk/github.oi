@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prakash Bhusal — Technical Enthusiast</title>
+<meta name="description" content="Prakash Bhusal — IT, broadcast engineering, IoT and telecommunications professional based in Lalitpur, Nepal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0F13;
+    --panel:#10161C;
+    --panel-2:#0E1319;
+    --line:#1E2A33;
+    --text:#E8EEF2;
+    --text-dim:#8FA1AC;
+    --text-faint:#5A6C77;
+    --teal:#4FE0C8;
+    --amber:#E7A94C;
+    --mono:'Space Mono', monospace;
+    --sans:'Inter', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+  a{color:inherit;}
+  ::selection{background:var(--teal); color:#04120F;}
+
+  .wrap{max-width:960px; margin:0 auto; padding:0 28px;}
+
+  /* ---------- Nav ---------- */
+  header.site{
+    position:sticky; top:0; z-index:50;
+    background:rgba(11,15,19,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px; max-width:960px; margin:0 auto;
+  }
+  .nav-id{
+    font-family:var(--mono); font-size:13px; letter-spacing:0.06em;
+    color:var(--text); display:flex; align-items:center; gap:10px;
+  }
+  .dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--teal);
+    box-shadow:0 0 0 0 rgba(79,224,200,0.6);
+    animation:pulse 2.4s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(79,224,200,0.55);}
+    70%{box-shadow:0 0 0 8px rgba(79,224,200,0);}
+    100%{box-shadow:0 0 0 0 rgba(79,224,200,0);}
+  }
+  .nav-links{display:flex; gap:26px; font-family:var(--mono); font-size:12px; letter-spacing:0.05em;}
+  .nav-links a{color:var(--text-dim); text-decoration:none; transition:color .2s;}
+  .nav-links a:hover{color:var(--teal);}
+  .nav-links a:focus-visible{outline:2px solid var(--teal); outline-offset:4px;}
+  @media (max-width:640px){ .nav-links{display:none;} }
+
+  /* ---------- Hero ---------- */
+  .hero{padding:88px 0 64px; border-bottom:1px solid var(--line); position:relative; overflow:hidden;}
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--teal); display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .eyebrow::before{content:''; width:20px; height:1px; background:var(--teal); display:inline-block;}
+  h1.name{
+    font-family:var(--sans); font-weight:700;
+    font-size:clamp(40px,7vw,68px);
+    line-height:1.02; letter-spacing:-0.02em;
+    max-width:12ch;
+  }
+  .headline{
+    font-family:var(--mono); font-size:clamp(14px,2vw,17px);
+    color:var(--text-dim); margin-top:20px; max-width:52ch;
+  }
+  .headline .amber{color:var(--amber);}
+  .location-row{
+    margin-top:28px; display:flex; flex-wrap:wrap; gap:22px;
+    font-family:var(--mono); font-size:12px; color:var(--text-faint);
+  }
+  .location-row span{display:flex; align-items:center; gap:8px;}
+
+  /* Signal scope */
+  .scope{
+    margin-top:56px;
+    border:1px solid var(--line);
+    background:linear-gradient(180deg, var(--panel), var(--panel-2));
+    border-radius:4px;
+    padding:20px 22px;
+  }
+  .scope-head{
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:var(--mono); font-size:11px; color:var(--text-faint);
+    letter-spacing:0.08em; margin-bottom:14px;
+  }
+  .scope-head .lock{color:var(--teal); display:flex; align-items:center; gap:7px;}
+  .scope svg{display:block; width:100%; height:auto;}
+  .trace{
+    fill:none; stroke:var(--teal); stroke-width:2;
+    stroke-dasharray:900; stroke-dashoffset:900;
+    animation:draw 2.6s ease-out forwards;
+    filter:drop-shadow(0 0 6px rgba(79,224,200,0.35));
+  }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+  .gridline{stroke:var(--line); stroke-width:1;}
+
+  /* ---------- Section shell ---------- */
+  section{padding:64px 0; border-bottom:1px solid var(--line);}
+  .sec-label{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--text-faint); margin-bottom:28px; display:flex; align-items:center; gap:14px;
+  }
+  .sec-label::after{content:''; flex:1; height:1px; background:var(--line);}
+
+  /* ---------- About ---------- */
+  .about-body{font-size:16.5px; color:var(--text-dim); max-width:66ch;}
+  .about-body p + p{margin-top:16px;}
+  .about-body strong{color:var(--text); font-weight:600;}
+
+  /* ---------- Experience ---------- */
+  .role{
+    display:grid; grid-template-columns:150px 1fr; gap:24px;
+    padding:26px 0; border-top:1px solid var(--line);
+  }
+  .role:first-of-type{border-top:none;}
+  .role-when{font-family:var(--mono); font-size:12px; color:var(--text-faint); line-height:1.7;}
+  .role-when .span{color:var(--text-dim); display:block; margin-top:4px;}
+  .role-title{font-size:17px; font-weight:600; color:var(--text);}
+  .role-org{
+    font-family:var(--mono); font-size:13px; color:var(--teal); margin-top:3px;
+  }
+  .role-loc{font-family:var(--mono); font-size:11.5px; color:var(--text-faint); margin-top:8px;}
+  .role-notes{margin-top:12px; color:var(--text-dim); font-size:14.5px;}
+  .role-notes li{list-style:none; padding-left:16px; position:relative; margin-top:6px;}
+  .role-notes li::before{content:'—'; position:absolute; left:0; color:var(--text-faint);}
+  @media (max-width:640px){
+    .role{grid-template-columns:1fr; gap:8px;}
+  }
+
+  /* ---------- Skills / grid ---------- */
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:48px;}
+  @media (max-width:640px){ .grid-2{grid-template-columns:1fr;} }
+  .tag-list{display:flex; flex-wrap:wrap; gap:10px;}
+  .tag{
+    font-family:var(--mono); font-size:12.5px; color:var(--text-dim);
+    border:1px solid var(--line); padding:8px 14px; border-radius:3px;
+  }
+  .col-title{font-family:var(--mono); font-size:12px; color:var(--text-faint); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:16px;}
+  .lang-row{display:flex; justify-content:space-between; font-size:14.5px; color:var(--text-dim); padding:9px 0; border-top:1px solid var(--line);}
+  .lang-row:first-of-type{border-top:none;}
+  .lang-row span:last-child{font-family:var(--mono); font-size:11px; color:var(--text-faint);}
+
+  /* ---------- Education ---------- */
+  .edu-item{padding:20px 0; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap;}
+  .edu-item:first-of-type{border-top:none;}
+  .edu-school{font-weight:600; font-size:15.5px;}
+  .edu-degree{font-family:var(--mono); font-size:12.5px; color:var(--text-dim); margin-top:5px;}
+  .edu-when{font-family:var(--mono); font-size:11.5px; color:var(--text-faint); white-space:nowrap;}
+
+  /* ---------- Publication ---------- */
+  .pub-card{
+    border:1px solid var(--line); border-left:2px solid var(--amber);
+    padding:20px 22px; border-radius:2px; background:var(--panel);
+  }
+  .pub-tag{font-family:var(--mono); font-size:11px; color:var(--amber); letter-spacing:0.08em; text-transform:uppercase;}
+  .pub-title{font-weight:600; font-size:16px; margin-top:8px;}
+
+  /* ---------- Contact / footer ---------- */
+  footer{padding:64px 0 48px;}
+  .contact-title{
+    font-size:clamp(28px,4vw,42px); font-weight:700; letter-spacing:-0.01em; max-width:16ch;
+  }
+  .contact-links{margin-top:30px; display:flex; flex-wrap:wrap; gap:16px 32px;}
+  .contact-links a{
+    font-family:var(--mono); font-size:14px; color:var(--teal); text-decoration:none;
+    border-bottom:1px solid transparent; padding-bottom:2px; transition:border-color .2s;
+  }
+  .contact-links a:hover{border-color:var(--teal);}
+  .contact-links a:focus-visible{outline:2px solid var(--teal); outline-offset:4px;}
+  .foot-note{margin-top:52px; font-family:var(--mono); font-size:11px; color:var(--text-faint);}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <nav>
+    <div class="nav-id"><span class="dot" aria-hidden="true"></span>PRAKASH BHUSAL</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="eyebrow">Lalitpur District, Nepal</div>
+    <h1 class="name">Prakash Bhusal</h1>
+    <p class="headline">Technical enthusiast working across <span class="amber">IT</span>, broadcast engineering, IoT and telecommunications — building and testing the signal chain from set-top box to subscriber since 2010.</p>
+    <div class="location-row">
+      <span>15+ years in field</span>
+      <span>Set-top box &amp; QA engineering</span>
+      <span>IoT leadership</span>
+    </div>
+
+    <div class="scope">
+      <div class="scope-head">
+        <span>CH 01 · SIGNAL MONITOR</span>
+        <span class="lock"><span class="dot" aria-hidden="true"></span>LOCKED</span>
+      </div>
+      <svg viewBox="0 0 900 140" preserveAspectRatio="none" role="img" aria-label="Decorative signal waveform">
+        <line x1="0" y1="35" x2="900" y2="35" class="gridline"/>
+        <line x1="0" y1="70" x2="900" y2="70" class="gridline"/>
+        <line x1="0" y1="105" x2="900" y2="105" class="gridline"/>
+        <path class="trace" d="M0,70 L60,70 L80,20 L100,120 L120,70 L200,70 L220,45 L240,95 L260,70 L340,70 L360,10 L380,130 L400,70 L480,70 L500,55 L520,85 L540,70 L620,70 L640,25 L660,115 L680,70 L760,70 L780,50 L800,90 L820,70 L900,70"/>
+      </svg>
+    </div>
+  </section>
+
+  <section id="about" class="wrap">
+    <div class="sec-label">01 — About</div>
+    <div class="about-body">
+      <p>Prakash has spent over a decade in the <strong>IT, renewable energy, OTT and DVB</strong> space, and stays committed to the field with the same enthusiasm he started with. He's worked across hardware testing, product operations, entrepreneurship and community leadership without settling into just one lane.</p>
+      <p>He's currently focused on <strong>IoT</strong> at DishHome and continues to look for new, unconventional work in IT, communication and human resources.</p>
+    </div>
+  </section>
+
+  <section id="experience" class="wrap">
+    <div class="sec-label">02 — Experience</div>
+
+    <div class="role">
+      <div class="role-when">Nov 2023 — Present<span class="span">2 yrs 3 mo</span></div>
+      <div>
+        <div class="role-title">Lead, IoT</div>
+        <div class="role-org">DishHome</div>
+        <div class="role-loc">Lalitpur District, Nepal</div>
+      </div>
+    </div>
+
+    <div class="role">
+      <div class="role-when">Feb 2022 — Jan 2026<span class="span">4 yrs</span></div>
+      <div>
+        <div class="role-title">Sr. STB &amp; QA Engineer</div>
+        <div class="role-org">HAOS</div>
+        <div class="role-loc">Bhaisepati, Lalitpur</div>
+        <ul class="role-notes">
+          <li>Ran end-to-end set-top box operation and QA testing</li>
+          <li>Planned rollout for new projects</li>
+          <li>Coordinated with hardware and software vendors</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="role">
+      <div class="role-when">Aug 2010 — Present<span class="span">15 yrs 6 mo</span></div>
+      <div>
+        <div class="role-title">Advisor</div>
+        <div class="role-org">Rotaract Club of Rudarmati</div>
+        <div class="role-loc">Kathmandu</div>
+        <ul class="role-notes">
+          <li>Professional development activities</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="role">
+      <div class="role-when">Feb 2016 — Jul 2021<span class="span">5 yrs 6 mo</span></div>
+      <div>
+        <div class="role-title">STB &amp; QA Engineer</div>
+        <div class="role-org">Simple Media Network Pvt. Ltd.</div>
+        <div class="role-loc">Lalitpur District, Nepal</div>
+      </div>
+    </div>
+
+    <div class="role">
+      <div class="role-when">Jan 2013 — Jul 2020<span class="span">7 yrs 7 mo</span></div>
+      <div>
+        <div class="role-title">Co-Founder</div>
+        <div class="role-org">Sasto SMS Pvt. Ltd.</div>
+        <div class="role-loc">Bhaktapur</div>
+        <ul class="role-notes">
+          <li>Provided bulk SMS services</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="role">
+      <div class="role-when">Nov 2012 — Jun 2019<span class="span">6 yrs 8 mo</span></div>
+      <div>
+        <div class="role-title">Team Lead</div>
+        <div class="role-org">Brainweb IT Solution and Suppliers Pvt. Ltd.</div>
+        <div class="role-loc">Koteshwor-35, Bhaktapur</div>
+        <ul class="role-notes">
+          <li>Management, programming and design</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="role">
+      <div class="role-when">Sep 2010 — Jul 2018<span class="span">7 yrs 11 mo</span></div>
+      <div>
+        <div class="role-title">President</div>
+        <div class="role-org">UFIC</div>
+        <div class="role-loc">Bhaktapur</div>
+        <ul class="role-notes">
+          <li>IT projects</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="wrap">
+    <div class="sec-label">03 — Skills &amp; Languages</div>
+    <div class="grid-2">
+      <div>
+        <div class="col-title">Top Skills</div>
+        <div class="tag-list">
+          <span class="tag">Requirements Analysis</span>
+          <span class="tag">Business Development</span>
+          <span class="tag">Communication</span>
+        </div>
+      </div>
+      <div>
+        <div class="col-title">Languages</div>
+        <div class="lang-row"><span>Nepal Bhasa</span><span>NATIVE</span></div>
+        <div class="lang-row"><span>Nepali</span><span>NATIVE</span></div>
+        <div class="lang-row"><span>English</span><span>PROFESSIONAL</span></div>
+        <div class="lang-row"><span>Hindi</span><span>PROFESSIONAL</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="publications" class="wrap">
+    <div class="sec-label">04 — Publication</div>
+    <div class="pub-card">
+      <div class="pub-tag">Published work</div>
+      <div class="pub-title">Voice Command Wheel Chair</div>
+    </div>
+  </section>
+
+  <section id="education" class="wrap">
+    <div class="sec-label">05 — Education</div>
+
+    <div class="edu-item">
+      <div>
+        <div class="edu-school">Management Development Campus (MDC)</div>
+        <div class="edu-degree">Executive MBA, Management</div>
+      </div>
+      <div class="edu-when">Mar 2016 — Oct 2018</div>
+    </div>
+
+    <div class="edu-item">
+      <div>
+        <div class="edu-school">Khwopa Engineering College</div>
+        <div class="edu-degree">Bachelor's, Electronics &amp; Communication / Telecommunications Engineering</div>
+      </div>
+      <div class="edu-when">Aug 2006 — Dec 2010</div>
+    </div>
+
+    <div class="edu-item">
+      <div>
+        <div class="edu-school">National School of Science (NIS), Patan</div>
+        <div class="edu-degree">+2, Science</div>
+      </div>
+      <div class="edu-when">Jun 2003 — Sep 2005</div>
+    </div>
+
+    <div class="edu-item">
+      <div>
+        <div class="edu-school">Valley Public School</div>
+        <div class="edu-degree">SLC</div>
+      </div>
+      <div class="edu-when">1996 — 2003</div>
+    </div>
+  </section>
+
+  <footer id="contact" class="wrap">
+    <div class="sec-label">06 — Contact</div>
+    <div class="contact-title">Open to new work in IT, communication &amp; human resources.</div>
+    <div class="contact-links">
+      <a href="mailto:prajuk.sharma@gmail.com">prajuk.sharma@gmail.com</a>
+      <a href="https://www.linkedin.com/in/prakashbhusal-52989a42" target="_blank" rel="noopener">linkedin.com/in/prakashbhusal-52989a42</a>
+    </div>
+    <div class="foot-note">© <span id="year"></span> Prakash Bhusal · Lalitpur District, Nepal</div>
+  </footer>
+</main>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
